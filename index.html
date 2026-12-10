@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>نظام التحكم الذكي باليد - AI Hand Control</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- مكتبات MediaPipe للذكاء الاصطناعي -->
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/drawing_utils/drawing_utils.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js" crossorigin="anonymous"></script>
+</head>
+<body>
+    <div class="dashboard">
+        <header>
+            <h1>🤖 نظام التحكم الذكي بحركات اليد</h1>
+            <div id="status-badge" class="badge loading">جاري تشغيل الكاميرا والذكاء الاصطناعي...</div>
+        </header>
+
+        <div class="main-grid">
+            <!-- قسم الكاميرا والذكاء الاصطناعي -->
+            <div class="camera-section">
+                <div class="video-wrapper">
+                    <video id="webcam" autoplay playsinline></video>
+                    <canvas id="output_canvas"></canvas>
+                    <!-- عرض الحركة المكتشفة فوق الكاميرا -->
+                    <div id="gesture-hud" class="hud-box">بانتظار اليد...</div>
+                </div>
+
+                <!-- أزرار التحكم بالنظام -->
+                <div class="system-controls">
+                    <button id="lock-btn" class="btn active">🔓 التحكم باليد: مفعل</button>
+                    <div class="slider-group">
+                        <label for="sensitivity">سرعة الصوت:</label>
+                        <input type="range" id="sensitivity" min="1" max="5" value="2">
+                    </div>
+                </div>
+            </div>
+
+            <!-- قسم مشغل الصوت والتعليمات -->
+            <div class="control-section">
+                <div class="player-card">
+                    <h3>🎵 مشغل الوسائط الذكي</h3>
+                    <p id="track-title" class="track-name">مقطع صوتي 1 - تجريبي</p>
+                    
+                    <!-- شريط مستوى الصوت التفاعلي -->
+                    <div class="volume-container">
+                        <div class="volume-header">
+                            <span>مستوى الصوت</span>
+                            <span id="vol-percent">50%</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div id="vol-fill" class="progress-fill" style="width: 50%;"></div>
+                        </div>
+                    </div>
+
+                    <audio id="audio-player" controls></audio>
+                </div>
+
+                <!-- دليل الحركات -->
+                <div class="guide-card">
+                    <h3>🖐️ دليل أوامر الذكاء الاصطناعي</h3>
+                    <ul>
+                        <li><span>☝️ إصبع واحد (السبابة):</span> رفع الصوت</li>
+                        <li><span>✌️ إصبعان (سبابة ووسطى):</span> خفض الصوت</li>
+                        <li><span>🖐️ كف مفتوح (5 أصابع):</span> تشغيل (Play)</li>
+                        <li><span>✊ قبضة مغلقة:</span> إيقاف مؤقت (Pause)</li>
+                        <li><span>👍 إبهام للأعلى:</span> كتم / إلغاء الكتم</li>
+                        <li><span>👋 تحريك اليد يمين/يسار:</span> التالي / السابق</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
